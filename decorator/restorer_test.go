@@ -13,6 +13,18 @@ func TestRestorer(t *testing.T) {
 		code       string
 	}{
 		{
+			name: "multi-result-return-with-trailing-comment",
+			code: `package p
+
+func f() {
+	return g(
+		1,
+	), s
+	// c
+}
+`,
+		},
+		{
 			name: "package comment bug 7",
 			code: `/* 1 */ package a`,
 		},

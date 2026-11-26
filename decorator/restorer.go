@@ -667,6 +667,14 @@ func (r *FileRestorer) applyDecorations(node ast.Node, name string, decorations 
 
 		// for newline decorations and also line-comments, add a newline
 		if isLineComment || isNewline {
+			if end && firstLine && isNewline {
+				// A newline at the very start of an "End" decoration falls directly
+				// after the node's last token. Step the cursor over the separator
+				// first (as applySpace does) so the node's End() does not land
+				// exactly on the start of the next line, which would make the
+				// printer add a spurious indent level to a multi-line node.
+				r.cursor++
+			}
 			lineOffset := int(r.cursor) - r.base // remember lines are relative to the file base
 			r.lines = append(r.lines, lineOffset)
 			r.cursor++
